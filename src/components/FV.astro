@@ -18,6 +18,8 @@ interface Props {
   topBand?: string;
   /** Microcopy under the mobile hero CTA. Keyword pages keep the legacy note. */
   ctaNote?: string;
+  /** Insurance badge. Keyword pages keep 「損害保険対応」. */
+  insuranceLabel?: string;
 }
 
 const { 
@@ -26,10 +28,11 @@ const {
   areaLabel,
   fvCatch = `${prefName}で車の静音化｜出張デッドニングで静かな車内に`,
   fvSub = `ロードノイズや車内の騒音を、ご自宅の駐車場でデッドニング施工。立会不要で、車を預けずに済みます。`,
+  insuranceLabel = '損害保険対応',
   badgeList = [
     `${prefName}全域対応`,
     "年300台超の専門員",
-    "損害保険対応"
+    insuranceLabel
   ],
   pointsList = [
     { bold: "走行中の騒音をおさえて、会話や音楽が聞きやすく", normal: "" },
@@ -75,7 +78,7 @@ const coverageBadgeText = areaLabel ? `${areaLabel}対応` : `${prefName}全域�
       <div class="quality-badges">
         <span class="quality-badge gold">📍 {coverageBadgeText}</span>
         <span class="quality-badge">👷 年300台超の専門員</span>
-        <span class="quality-badge">🛡 損害保険対応</span>
+        <span class="quality-badge">🛡 {insuranceLabel}</span>
         <span class="quality-badge font-bold">💰 専門店の半額以下価格</span>
       </div>
     </div>
