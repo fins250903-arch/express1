@@ -3,9 +3,11 @@ import Icon from './Icon.astro';
 
 interface Props {
   prefName: string;
+  /** Microcopy under the closing CTA. Regional pages pass the approved note. */
+  ctaNote?: string;
 }
 
-const { prefName } = Astro.props;
+const { prefName, ctaNote = '※ 30分で完了・しつこい営業は一切しません' } = Astro.props;
 ---
 <section class="closing-section" id="closing">
   <div class="container">
@@ -27,6 +29,6 @@ const { prefName } = Astro.props;
         <Icon name="phone-alt" /> 070-8428-0866<br><small>お急ぎの方はお電話で</small>
       </a>
     </div>
-    <p class="cta-micro white">※ 30分で完了・しつこい営業は一切しません</p>
+    <p class="cta-micro white">{ctaNote}</p>
   </div>
 </section>

@@ -7,9 +7,19 @@ interface Props {
   variant?: 'deadning' | 'insulation' | 'tire-house' | 'hiace';
   /** Full coverage line. Omit to keep 「{prefName}全域（近隣府県も対応）」. */
   areaLabel?: string;
+  /** Short reassurance cell. Regional pages replace 「目の前で確認」. */
+  reassurance?: string;
+  /** Benefit line under the summary list. Regional pages replace the watch-the-work sentence. */
+  attendanceNote?: string;
 }
 
-const { prefName, variant = 'deadning', areaLabel } = Astro.props;
+const {
+  prefName,
+  variant = 'deadning',
+  areaLabel,
+  reassurance = '損害保険対応・目の前で確認・追加料金なし',
+  attendanceNote = '愛車を預けたくない方へ——専門員がご自宅へ直行。作業は目の前で確認できます。',
+} = Astro.props;
 const areaLine = areaLabel ?? `${prefName}全域（近隣府県も対応）`;
 
 const copy = {
@@ -41,11 +51,11 @@ const copy = {
         <li><span>どこに依頼？</span><strong>出張専門「特急便」（店舗持ち込み不要）</strong></li>
         <li><span>いくら？</span><strong>ドア {TRUST.doorPrice}／タイヤハウス {TRUST.tireHousePrice}／天井 {TRUST.roofPrice}</strong></li>
         <li><span>誰が来る？</span><strong>{TRUST.years}・{TRUST.annualJobs}の専門員が直接訪問</strong></li>
-        <li><span>安心材料</span><strong>損害保険対応・目の前で確認・追加料金なし</strong></li>
+        <li><span>安心材料</span><strong>{reassurance}</strong></li>
         <li><span>対応エリア</span><strong>{areaLine}</strong></li>
       </ul>
       <div class="answer-micro">
-        <p>愛車を預けたくない方へ——専門員がご自宅へ直行。作業は目の前で確認できます。</p>
+        <p>{attendanceNote}</p>
         <p>安い＝手抜きではありません。——年間300台以上の現場経験で、見えない箇所まで同一基準。</p>
       </div>
       <div class="answer-cta">

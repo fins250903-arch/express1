@@ -42,15 +42,16 @@ const areaLabel = data.coverageLabel;
 const faqItems = buildDeadningFaqs(data.prefName, areaLabel);
 
 const aioSubject = areaLabel ?? data.prefName;
-const aioDefinitionShort = `${aioSubject}のご自宅駐車場へ、${TRUST.years}・${TRUST.annualJobs}の専門員が直接訪問し、車を預けずに制振・吸音施工で静音化を実現するサービスです。左右ドア${TRUST.doorPrice}、材料・機器持込OK、損害保険対応。`;
+const insuranceLabel = '損害保険加入済で安心';
+const aioDefinitionShort = `${aioSubject}のご自宅駐車場へ、${TRUST.years}・${TRUST.annualJobs}の専門員が直接訪問し、車を預けずに制振・吸音施工で静音化を実現するサービスです。左右ドア${TRUST.doorPrice}、材料・機器持込OK、${insuranceLabel}。`;
 
 const title = data.title.includes('300')
   ? data.title
   : data.title.replace('材料持込OK', '専門員直接訪問・材料持込OK');
 
 const description = areaLabel
-  ? `${data.prefName}の出張デッドニング（${areaLabel}）。${TRUST.years}・${TRUST.annualJobs}の専門員が直接訪問。左右ドア${TRUST.doorPrice}、預けず目の前で確認、材料・機器持込同時取付OK、損害保険対応。`
-  : `${data.prefName}の出張デッドニング。${TRUST.years}・${TRUST.annualJobs}の専門員が直接訪問。左右ドア${TRUST.doorPrice}、預けず目の前で確認、材料・機器持込同時取付OK、損害保険対応。`;
+  ? `${data.prefName}の出張デッドニング（${areaLabel}）。${TRUST.years}・${TRUST.annualJobs}の専門員が直接訪問。左右ドア${TRUST.doorPrice}、預けず目の前で確認、材料・機器持込同時取付OK、${insuranceLabel}。`
+  : `${data.prefName}の出張デッドニング。${TRUST.years}・${TRUST.annualJobs}の専門員が直接訪問。左右ドア${TRUST.doorPrice}、預けず目の前で確認、材料・機器持込同時取付OK、${insuranceLabel}。`;
 
 const areaServed = data.areaServedName
   ? {
@@ -60,10 +61,13 @@ const areaServed = data.areaServedName
     }
   : { "@type": "State", "name": data.prefName };
 
+const organization = organizationSchema();
+organization.description = organization.description.replaceAll('損害保険対応', insuranceLabel);
+
 const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
-    organizationSchema(),
+    organization,
     {
       "@type": "WebPage",
       "@id": `${data.canonical}#webpage`,
@@ -121,7 +125,7 @@ const travelArea = areaLabel ?? `${data.prefName}全域`;
 const pricingNote = `✅ 施工歴3年以上・年間300台以上の専門員が直接訪問
 ✅ 材料持ち込み完全無料／機器同時取付も相談可
 ✅ 出張費は見積もりに含まれます（${travelArea}）
-✅ 損害保険対応・当日追加料金なし`;
+✅ ${insuranceLabel}・当日追加料金なし`;
 ---
 
 <Layout 
@@ -131,13 +135,35 @@ const pricingNote = `✅ 施工歴3年以上・年間300台以上の専門員が
   region={entry.id}
   jsonLd={jsonLd}
 >
-  <FV prefName={data.prefName} aioDefinition={aioDefinitionShort} areaLabel={areaLabel} />
+  <FV
+    prefName={data.prefName}
+    aioDefinition={aioDefinitionShort}
+    areaLabel={areaLabel}
+    topBand="出張デッドニング専門"
+    ctaNote="※ 車種名を送るだけ。しつこい営業はしません"
+    insuranceLabel={insuranceLabel}
+  />
   <main>
     <UpdateDate />
-    <AnswerTarget prefName={data.prefName} variant="deadning" areaLabel={areaLabel} />
-    <Empathy problemCity={data.problemCity} />
+    <AnswerTarget
+      prefName={data.prefName}
+      variant="deadning"
+      areaLabel={areaLabel}
+      reassurance={`${insuranceLabel}・立会不要・追加料金なし`}
+      attendanceNote="愛車を預けたくない方へ——専門員がご自宅へ直行。立会不要で、自分の時間を使えます。"
+    />
+    <Empathy
+      problemCity={data.problemCity}
+      solutionText={`出張デッドニングなら、施工歴3年以上・年間300台以上の専門員がご自宅へ直行し<strong>車の静音化</strong>を実現。<br>立会不要で、自分の時間を使えます。材料持込無料・${insuranceLabel}。施工後は「え、こんなに静かになるの？」と<br>驚かれるお客様が<strong>${data.problemCity}で続出中！</strong>`}
+    />
     <Solution />
-    <Reasons reasonsCity={data.reasonsCity} />
+    <Reasons
+      reasonsCity={data.reasonsCity}
+      secondReason={{
+        title: '立会不要で、自分の時間を使えます',
+        body: '車を預けず、自宅の駐車場で完了。',
+      }}
+    />
     <Flow flowCity={data.flowCity} />
     <Gallery />
     <Voice voiceCity={data.voiceCity} voiceItems={data.voiceItems} />
@@ -148,11 +174,14 @@ const pricingNote = `✅ 施工歴3年以上・年間300台以上の専門員が
       { menu: "天井ルーフ 遮熱断熱防音", desc: "雨音低減・車中泊の快適化", price: "55,000円〜" }
     ]} />
     <Comparison />
-    <ServicePlan prefName={data.prefName} areaLabel={areaLabel} />
+    <ServicePlan prefName={data.prefName} areaLabel={areaLabel} badge="一番人気" />
     <FAQ prefName={data.prefName} faqItems={faqItems} initiallyOpen={3} />
     <Related relatedRegions={data.relatedRegions} currentRegion={entry.id} />
     <Area prefName={data.prefName} areaBlocks={data.areaBlocks} />
-    <Closing prefName={data.prefName} />
+    <Closing
+      prefName={data.prefName}
+      ctaNote="※ 車種名を送るだけ。しつこい営業はしません"
+    />
     <InquiryForm />
   </main>
   <Footer relatedRegions={data.relatedRegions} />

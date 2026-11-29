@@ -14,32 +14,40 @@ interface Props {
   bgImage?: string;
   priceSignal?: string;
   showPriceSignal?: boolean;
+  /** Third line of the gold band. Keyword pages keep the legacy line. */
+  topBand?: string;
+  /** Microcopy under the mobile hero CTA. Keyword pages keep the legacy note. */
+  ctaNote?: string;
+  /** Insurance badge. Keyword pages keep 「損害保険対応」. */
+  insuranceLabel?: string;
 }
 
 const { 
   prefName, 
   aioDefinition, 
   areaLabel,
-  fvCatch = `ロードノイズ・車内騒音にうんざり…<br><span class="highlight-gold">デッドニング</span>で実現する<br><span class="highlight-red">車の静音化</span>を出張施工！`,
-  fvSub = `<strong class="text-gold">${prefName}</strong>全域・出張デッドニングで車の静音化<br><span class="highlight-yellow">ご自宅の駐車場で施工完了・専門員が直接訪問</span>`,
+  fvCatch = `${prefName}で車の静音化｜出張デッドニングで静かな車内に`,
+  fvSub = `ロードノイズや車内の騒音を、ご自宅の駐車場でデッドニング施工。立会不要で、車を預けずに済みます。`,
+  insuranceLabel = '損害保険対応',
   badgeList = [
     `${prefName}全域対応`,
     "年300台超の専門員",
-    "損害保険対応"
+    insuranceLabel
   ],
   pointsList = [
-    { bold: "専門員が直接訪問：", normal: "施工歴3年以上・年間300台以上" },
-    { bold: "材料・機器持込OK：", normal: "制振材無料／同時取付相談可" },
-    { bold: "預けず2〜3時間：", normal: "目の前で確認・損害保険対応" }
+    { bold: "走行中の騒音をおさえて、会話や音楽が聞きやすく", normal: "" },
+    { bold: "車を預けず、自宅の駐車場で完了", normal: "" },
+    { bold: "立会不要で、自分の時間を使えます", normal: "" }
   ],
   bgImage = '/images/fv-deadening-interior.png',
-  priceSignal = '左右ドア工賃 <strong>28,000円〜</strong>（税込・部材別）',
+  priceSignal = '左右ドア工賃 <strong>28,000円〜</strong>（税込・部材費別）',
   showPriceSignal = true,
+  topBand = '”出張“車内デッドニング業者',
+  ctaNote = '※ 30分で完了・しつこい営業は一切しません',
 } = Astro.props;
 
-const fvSubHtml = areaLabel
-  ? `<strong class="text-gold">${areaLabel}</strong>・出張デッドニングで車の静音化<br><span class="highlight-yellow">ご自宅の駐車場で施工完了・専門員が直接訪問</span>`
-  : fvSub;
+// Coverage limits (Okinawa: main island only) stay on the badges below.
+// The approved hero subcopy does not repeat that area line.
 const badges = areaLabel
   ? [`${areaLabel}対応`, badgeList[1], badgeList[2]]
   : badgeList;
@@ -52,7 +60,7 @@ const coverageBadgeText = areaLabel ? `${areaLabel}対応` : `${prefName}全域�
   <div class="fv-top-notif">
     <span class="ib">{RECEPTION.lineForm}</span><br>
     <span class="ib">{RECEPTION.phoneHours}</span><br>
-    <span class="ib">”出張“車内デッドニング業者</span>
+    <span class="ib">{topBand}</span>
   </div>
   <div class="fv-badges">
     {badges.map((badge, idx) => (
@@ -63,14 +71,14 @@ const coverageBadgeText = areaLabel ? `${areaLabel}対応` : `${prefName}全域�
   </div>
   {showPriceSignal && <p class="fv-price-signal" set:html={priceSignal} />}
   <h1 class="fv-catch" set:html={fvCatch} />
-  <p class="fv-sub" set:html={fvSubHtml} />
+  <p class="fv-sub" set:html={fvSub} />
   <div class="container">
     <div class="aio-definition">
       <p><strong>{prefName}の出張施工とは</strong>、{aioDefinition}</p>
       <div class="quality-badges">
         <span class="quality-badge gold">📍 {coverageBadgeText}</span>
         <span class="quality-badge">👷 年300台超の専門員</span>
-        <span class="quality-badge">🛡 損害保険対応</span>
+        <span class="quality-badge">🛡 {insuranceLabel}</span>
         <span class="quality-badge font-bold">💰 専門店の半額以下価格</span>
       </div>
     </div>
@@ -79,8 +87,9 @@ const coverageBadgeText = areaLabel ? `${areaLabel}対応` : `${prefName}全域�
         <li>
           <Icon name="check-circle" class="text-gold mt-1" /> 
           <span>
-            <strong class="ib">{point.bold}</strong>
-            <br class="mobile-only">{point.normal}
+            {point.bold && <strong class="ib">{point.bold}</strong>}
+            {point.bold && point.normal ? <br class="mobile-only" /> : null}
+            {point.normal}
           </span>
         </li>
       ))}
@@ -92,7 +101,7 @@ const coverageBadgeText = areaLabel ? `${areaLabel}対応` : `${prefName}全域�
       <a href="#contact-form" class="fv-form-link" id="fv-form-btn">
         <Icon name="envelope" /> フォームで問い合わせる
       </a>
-      <p class="cta-micro">※ 30分で完了・しつこい営業は一切しません</p>
+      <p class="cta-micro">{ctaNote}</p>
     </div>
   </div>
 
