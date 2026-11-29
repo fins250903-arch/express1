@@ -3,9 +3,18 @@ import Icon from './Icon.astro';
 
 interface Props {
   reasonsCity: string;
+  /**
+   * Replaces reason 02. Regional deadning pages pass the no-attendance
+   * benefit. Other pages keep the watch-the-work card.
+   */
+  secondReason?: { title: string; body: string };
 }
 
-const { reasonsCity } = Astro.props;
+const { reasonsCity, secondReason } = Astro.props;
+const second = secondReason ?? {
+  title: '預けず目の前で確認',
+  body: '愛車を離さず作業進捗を確認。範囲の変更もその場で相談できます。',
+};
 ---
 <section class="reasons-section" id="reasons">
   <div class="container">
@@ -20,8 +29,8 @@ const { reasonsCity } = Astro.props;
       <div class="reason-card">
         <div class="reason-number">02</div>
         <div class="reason-icon"><Icon name="eye" /></div>
-        <h3>預けず目の前で確認</h3>
-        <p>愛車を離さず作業進捗を確認。範囲の変更もその場で相談できます。</p>
+        <h3>{second.title}</h3>
+        <p>{second.body}</p>
       </div>
       <div class="reason-card">
         <div class="reason-number">03</div>
