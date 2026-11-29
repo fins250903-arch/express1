@@ -92,15 +92,6 @@ const resolvedOgType = ogType ?? (keyword ? 'article' : 'website');
             <span>LINE</span>
         </a>
         <a
-          href={`tel:${TRUST.phone}`}
-          class="mobile-bar-btn mobile-bar-btn--tel"
-          id="mobile-bar-tel"
-          data-gtm="mobile-bar-tel"
-        >
-            <Icon name="phone-alt" class="mobile-bar-icon" />
-            <span>電話</span>
-        </a>
-        <a
           href="#contact-form"
           class="mobile-bar-btn mobile-bar-btn--form"
           id="mobile-bar-form"
@@ -108,6 +99,15 @@ const resolvedOgType = ogType ?? (keyword ? 'article' : 'website');
         >
             <Icon name="envelope" class="mobile-bar-icon" />
             <span>フォーム</span>
+        </a>
+        <a
+          href={`tel:${TRUST.phone}`}
+          class="mobile-bar-btn mobile-bar-btn--tel"
+          id="mobile-bar-tel"
+          data-gtm="mobile-bar-tel"
+        >
+            <Icon name="phone-alt" class="mobile-bar-icon" />
+            <span>電話</span>
         </a>
     </nav>
 
