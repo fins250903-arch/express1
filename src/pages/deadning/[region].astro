@@ -50,8 +50,8 @@ const title = data.title.includes('300')
   : data.title.replace('材料持込OK', '専門員直接訪問・材料持込OK');
 
 const description = areaLabel
-  ? `${data.prefName}の出張デッドニング（${areaLabel}）。${TRUST.years}・${TRUST.annualJobs}の専門員が直接訪問。左右ドア${TRUST.doorPrice}、預けず目の前で確認、材料・機器持込同時取付OK、${insuranceLabel}。`
-  : `${data.prefName}の出張デッドニング。${TRUST.years}・${TRUST.annualJobs}の専門員が直接訪問。左右ドア${TRUST.doorPrice}、預けず目の前で確認、材料・機器持込同時取付OK、${insuranceLabel}。`;
+  ? `${data.prefName}の出張デッドニング（${areaLabel}）。${TRUST.years}・${TRUST.annualJobs}の専門員が直接訪問。左右ドア${TRUST.doorPrice}（部材費別）。立会不要。気になる方は作業を横で見ることもできます。材料・機器持込同時取付OK、${insuranceLabel}。`
+  : `${data.prefName}の出張デッドニング。${TRUST.years}・${TRUST.annualJobs}の専門員が直接訪問。左右ドア${TRUST.doorPrice}（部材費別）。立会不要。気になる方は作業を横で見ることもできます。材料・機器持込同時取付OK、${insuranceLabel}。`;
 
 const areaServed = data.areaServedName
   ? {
@@ -62,7 +62,9 @@ const areaServed = data.areaServedName
   : { "@type": "State", "name": data.prefName };
 
 const organization = organizationSchema();
-organization.description = organization.description.replaceAll('損害保険対応', insuranceLabel);
+organization.description = organization.description
+  .replaceAll('車を預けず目の前で確認でき、', '立会不要。気になる方は作業を横で見ることもできます。')
+  .replaceAll('損害保険対応', insuranceLabel);
 
 const jsonLd = {
   "@context": "https://schema.org",
