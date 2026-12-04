@@ -7,7 +7,7 @@ interface Props {
   variant?: 'deadning' | 'insulation' | 'tire-house' | 'hiace';
   /** Full coverage line. Omit to keep 「{prefName}全域（近隣府県も対応）」. */
   areaLabel?: string;
-  /** Short reassurance cell. Regional pages replace 「目の前で確認」. */
+  /** Short reassurance cell. */
   reassurance?: string;
   /** Benefit line under the summary list. Regional pages replace the watch-the-work sentence. */
   attendanceNote?: string;
@@ -17,15 +17,15 @@ const {
   prefName,
   variant = 'deadning',
   areaLabel,
-  reassurance = '損害保険対応・目の前で確認・追加料金なし',
-  attendanceNote = '愛車を預けたくない方へ——専門員がご自宅へ直行。作業は目の前で確認できます。',
+  reassurance = '損害保険加入済・立会不要・追加料金なし',
+  attendanceNote = '専門員がご自宅へ直行します。立会不要です。気になる方は作業を横で見ることもできます。',
 } = Astro.props;
 const areaLine = areaLabel ?? `${prefName}全域（近隣府県も対応）`;
 
 const copy = {
   deadning: {
     title: '出張デッドニングとは？結論',
-    lead: `ご自宅駐車場で、${TRUST.years}・${TRUST.annualJobs}の専門員が直接訪問し、車を預けずにデッドニング（静音・断熱）を完了するサービスです。左右ドアは${TRUST.doorPrice}（税込・部材費別）。作業は約2〜3時間、損害保険加入済み、制振材・オーディオ機器の持ち込み同時取付OK。`,
+    lead: `ご自宅駐車場で、${TRUST.years}・${TRUST.annualJobs}の専門員が直接訪問し、立会不要でデッドニング（静音・断熱）を完了するサービスです。左右ドアは${TRUST.doorPrice}（税込・部材費別）。作業は約2〜3時間、損害保険加入済、制振材・オーディオ機器の持ち込み同時取付OK。`,
   },
   insulation: {
     title: '車内断熱・雨音対策の結論',
@@ -33,7 +33,7 @@ const copy = {
   },
   'tire-house': {
     title: 'ロードノイズ対策の結論',
-    lead: `足元のゴー音が主なら、発生源に近いタイヤハウス施工（${TRUST.tireHousePrice}・部材費別）が優先です。${TRUST.years}・${TRUST.annualJobs}の専門員が直接訪問し、${prefName}の駐車場で預けずに施工。立会不要。材料持込無料。損害保険加入済で安心です。`,
+    lead: `足元のゴー音が主なら、発生源に近いタイヤハウス施工（${TRUST.tireHousePrice}・税込・部材費別）が優先です。${TRUST.years}・${TRUST.annualJobs}の専門員が直接訪問し、${prefName}の駐車場で立会不要の施工をします。気になる方は作業を横で見ることもできます。材料持込無料。損害保険加入済で安心です。`,
   },
   hiace: {
     title: 'ハイエース静音・断熱の結論',

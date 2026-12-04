@@ -17,7 +17,7 @@ import Icon from '../../components/Icon.astro';
 
 const title = '出張デッドニング・車の静音化【特急便】材料持込OK・28,000円〜｜関西〜愛知・沖縄本島';
 const description =
-  '施工歴3年以上・年間300台以上の専門員が直接訪問する出張デッドニング。左右ドア28,000円〜、預けず目の前で確認、材料・機器持込同時取付OK、損害保険対応。大阪・兵庫・京都・滋賀・奈良・和歌山・三重・愛知、および沖縄本島（離島は対象外）。';
+  '施工歴3年以上・年間300台以上の専門員が直接訪問する出張デッドニング。左右ドア28,000円〜（税込・部材費別）、立会不要。気になる方は作業を横で見ることもできます。材料・機器持込同時取付OK、損害保険加入済。大阪・兵庫・京都・滋賀・奈良・和歌山・三重・愛知、および沖縄本島（離島は対象外）。';
 const canonical = 'https://abura.site/deadning/';
 
 const regions: {
@@ -82,7 +82,7 @@ const jsonLd = {
       '@id': `${canonical}#service`,
       name: '出張デッドニング・車の静音化',
       description:
-        '施工歴3年以上・年間300台以上の専門員が直接訪問。車を預けず目の前で確認、材料・機器持込同時取付OK、損害保険対応。',
+        '施工歴3年以上・年間300台以上の専門員が直接訪問。立会不要。気になる方は作業を横で見ることもできます。材料・機器持込同時取付OK、損害保険加入済。',
       provider: { '@id': 'https://abura.site/#organization' },
       areaServed: regions.map((r) => r.areaServed ?? { '@type': 'State', name: r.name }),
       hasOfferCatalog: {
@@ -113,13 +113,13 @@ const jsonLd = {
   <header class="hub-hero">
     <div class="container">
       <p class="hub-brand">{TRUST.brand}</p>
-      <h1>出張デッドニングで、<br />預けずに車内を静かに。</h1>
+      <h1>出張デッドニングで、<br />立会不要で車内を静かに。</h1>
       <p class="hub-lead">
         <strong>{TRUST.years}・{TRUST.annualJobs}の専門員が直接訪問。</strong>
-        ご自宅駐車場で完結／材料・機器持込OK／損害保険対応／左右ドア {TRUST.doorPrice}
+        ご自宅駐車場で完結／材料・機器持込OK／損害保険加入済／左右ドア {TRUST.doorPrice}（税込・部材費別）
       </p>
       <ul class="hub-points">
-        <li>店舗へ車を預けない（目の前で確認・変更可）</li>
+        <li>立会不要。気になる方は作業を横で見ることもできます</li>
         <li>関西〜愛知の8府県と沖縄本島に出張（離島は対象外）</li>
         <li>LINE見積もり無料・追加料金なし</li>
       </ul>
