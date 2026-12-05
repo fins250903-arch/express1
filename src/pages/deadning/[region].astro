@@ -43,15 +43,15 @@ const faqItems = buildDeadningFaqs(data.prefName, areaLabel);
 
 const aioSubject = areaLabel ?? data.prefName;
 const insuranceLabel = '損害保険加入済で安心';
-const aioDefinitionShort = `${aioSubject}のご自宅駐車場へ、${TRUST.years}・${TRUST.annualJobs}の専門員が直接訪問し、車を預けずに制振・吸音施工で静音化を実現するサービスです。左右ドア${TRUST.doorPrice}、材料・機器持込OK、${insuranceLabel}。`;
+const aioDefinitionShort = `${aioSubject}のご自宅駐車場へ、${TRUST.years}・${TRUST.annualJobs}の専門員が直接訪問し、立会不要で制振・吸音施工するサービスです。左右ドア${TRUST.doorPrice}（税込・部材費別）、材料・機器持込OK、${insuranceLabel}。`;
 
 const title = data.title.includes('300')
   ? data.title
   : data.title.replace('材料持込OK', '専門員直接訪問・材料持込OK');
 
 const description = areaLabel
-  ? `${data.prefName}の出張デッドニング（${areaLabel}）。${TRUST.years}・${TRUST.annualJobs}の専門員が直接訪問。左右ドア${TRUST.doorPrice}（部材費別）。立会不要。気になる方は作業を横で見ることもできます。材料・機器持込同時取付OK、${insuranceLabel}。`
-  : `${data.prefName}の出張デッドニング。${TRUST.years}・${TRUST.annualJobs}の専門員が直接訪問。左右ドア${TRUST.doorPrice}（部材費別）。立会不要。気になる方は作業を横で見ることもできます。材料・機器持込同時取付OK、${insuranceLabel}。`;
+  ? `${data.prefName}の出張デッドニング（${areaLabel}）。${TRUST.years}・${TRUST.annualJobs}の専門員が直接訪問。左右ドア${TRUST.doorPrice}（税込・部材費別）。立会不要。気になる方は作業を横で見ることもできます。材料・機器持込同時取付OK、${insuranceLabel}。`
+  : `${data.prefName}の出張デッドニング。${TRUST.years}・${TRUST.annualJobs}の専門員が直接訪問。左右ドア${TRUST.doorPrice}（税込・部材費別）。立会不要。気になる方は作業を横で見ることもできます。材料・機器持込同時取付OK、${insuranceLabel}。`;
 
 const areaServed = data.areaServedName
   ? {
@@ -61,15 +61,10 @@ const areaServed = data.areaServedName
     }
   : { "@type": "State", "name": data.prefName };
 
-const organization = organizationSchema();
-organization.description = organization.description
-  .replaceAll('車を預けず目の前で確認でき、', '立会不要。気になる方は作業を横で見ることもできます。')
-  .replaceAll('損害保険対応', insuranceLabel);
-
 const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
-    organization,
+    organizationSchema(),
     {
       "@type": "WebPage",
       "@id": `${data.canonical}#webpage`,
@@ -163,7 +158,7 @@ const pricingNote = `✅ 施工歴3年以上・年間300台以上の専門員が
       reasonsCity={data.reasonsCity}
       secondReason={{
         title: '立会不要で、自分の時間を使えます',
-        body: '車を預けず、自宅の駐車場で完了。',
+        body: '自宅の駐車場で完了。気になる方は作業を横で見ることもできます。',
       }}
     />
     <Flow flowCity={data.flowCity} />
