@@ -62,6 +62,9 @@ const copy = {
         <a href={TRUST.lineUrl} target="_blank" rel="noopener noreferrer" class="btn-cta-primary" id="answer-line-btn">
           <Icon name="line" /> LINEで金額だけ聞く（無料）
         </a>
+        <a href="#contact-form" class="answer-form" id="answer-form-btn">
+          <Icon name="envelope" /> フォームで問い合わせる
+        </a>
         <a href={`tel:${TRUST.phone}`} class="answer-tel" id="answer-tel-btn">
           <Icon name="phone-alt" /> {TRUST.phone}
         </a>
@@ -147,23 +150,38 @@ const copy = {
     display: grid;
     gap: 10px;
   }
+  .answer-form,
   .answer-tel {
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 8px;
-    padding: 12px;
+    min-height: 52px;
+    padding: 12px 16px;
     border-radius: 9999px;
-    border: 2px solid var(--color-accent);
-    color: var(--color-accent);
     font-weight: 900;
     font-size: 15px;
+    line-height: 1.3;
+    text-align: center;
+  }
+  .answer-form {
+    border: 2px solid var(--color-gold);
+    color: var(--color-primary);
+    background: #fffaf0;
+  }
+  .answer-form:hover {
+    background: var(--color-gold);
+    color: var(--color-primary);
+  }
+  .answer-tel {
+    border: 2px solid var(--color-accent);
+    color: var(--color-accent);
   }
   @media (min-width: 768px) {
     .answer-card { padding: 24px 22px 18px; }
     .answer-cta {
-      grid-template-columns: 1.4fr 1fr;
-      align-items: center;
+      grid-template-columns: 1fr;
+      max-width: 420px;
     }
   }
 </style>
