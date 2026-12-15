@@ -224,6 +224,13 @@ const servicePlans = {
 
 const plan = servicePlans[keyword as keyof typeof servicePlans];
 
+// Osaka and Aichi insulation only. Light vans are not named on this page,
+// so the line says 軽バン and reuses the published standard roof price.
+const keiVanRoofNote =
+  keyword === 'insulation' && (area === 'osaka' || area === 'aichi')
+    ? '軽バンの天井断熱も対応。天井施工 55,000円〜（部材費別）。車中泊の暑さ・寒さ対策に。'
+    : '';
+
 const pricingNote = `✅ ${TRUST.years}・${TRUST.annualJobs}の専門員が直接訪問
 ✅ 材料持ち込み完全無料／機器同時取付も相談可
 ✅ ${data.prefName}全域・出張費込みの明朗会計
@@ -293,6 +300,10 @@ const pricingNote = `✅ ${TRUST.years}・${TRUST.annualJobs}の専門員が直�
     
     <MidCTA />
     
+    {keiVanRoofNote && (
+      <p class="max-w-[760px] mx-auto px-4 pt-10 text-center text-[15px] font-black leading-relaxed">{keiVanRoofNote}</p>
+    )}
+
     <Pricing 
       pricingNote={pricingNote} 
       priceTable={currentCampaign.priceTable}
