@@ -40,6 +40,8 @@ const copy = {
     lead: `座席下エンジンの熱・唸り、天井雨音、荷室反響をまとめて抑えたい方向けの出張施工です。${TRUST.years}・${TRUST.annualJobs}の専門員が${prefName}へ直行します。立会不要。損害保険加入済で安心です。`,
   },
 }[variant];
+
+const priceLine = `ドア ${TRUST.doorPrice}／タイヤハウス ${TRUST.tireHousePrice}／天井 ${TRUST.roofPrice}`;
 ---
 <section class="answer-target" id="answer" aria-labelledby="answer-title">
   <div class="container">
@@ -49,7 +51,19 @@ const copy = {
       <p class="answer-lead"><strong>{copy.lead}</strong></p>
       <ul class="answer-list">
         <li><span>どこに依頼？</span><strong>出張専門「特急便」（店舗持ち込み不要）</strong></li>
-        <li><span>いくら？</span><strong>ドア {TRUST.doorPrice}／タイヤハウス {TRUST.tireHousePrice}／天井 {TRUST.roofPrice}</strong></li>
+        <li>
+          <span>いくら？</span>
+          {variant === 'hiace' ? (
+            <strong class="price-line">
+              <span>座席下 29,000円〜／</span>
+              <span>天井 68,000円〜／</span>
+              <span>ハイエースセット 148,000円〜</span>
+              <span>（税込・部材費別）</span>
+            </strong>
+          ) : (
+            <strong>{priceLine}</strong>
+          )}
+        </li>
         <li><span>誰が来る？</span><strong>{TRUST.years}・{TRUST.annualJobs}の専門員が直接訪問</strong></li>
         <li><span>安心材料</span><strong>{reassurance}</strong></li>
         <li><span>対応エリア</span><strong>{areaLine}</strong></li>
@@ -131,6 +145,19 @@ const copy = {
   .answer-list li strong {
     color: var(--color-primary);
     font-weight: 800;
+  }
+  .price-line {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    line-height: 1.45;
+  }
+  .answer-list li strong.price-line span {
+    color: inherit;
+    font-size: inherit;
+    font-weight: inherit;
+    white-space: nowrap;
   }
   .answer-micro {
     display: grid;
