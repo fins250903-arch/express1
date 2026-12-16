@@ -6,10 +6,13 @@ interface Props {
   problemList?: string[];
   solutionTitle?: string;
   solutionText?: string;
+  /** Regional pages hide this line; the following section keeps the one heading. */
+  showInsightTitle?: boolean;
 }
 
 const { 
   problemCity,
+  showInsightTitle = true,
   problemList = [
     "高速道路のロードノイズが<strong>うるさくて会話が聞こえない…</strong>",
     "専門店で静音化を見積もったら<strong>10万円を超えた…</strong>",
@@ -34,7 +37,7 @@ const {
     </ul>
     <div class="insight-box fade-in">
       <div class="insight-icon"><Icon name="lightbulb" /></div>
-      <p class="insight-title">{solutionTitle}</p>
+      {showInsightTitle && <p class="insight-title">{solutionTitle}</p>}
       <p class="insight-text" set:html={solutionText} />
     </div>
   </div>
