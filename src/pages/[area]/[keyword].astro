@@ -173,7 +173,7 @@ const answerVariant = (keyword === 'insulation' || keyword === 'tire-house' || k
   ? keyword
   : 'deadning';
 
-const localizedAioDefinition = `${data.prefName}のご自宅駐車場へ、${TRUST.years}・${TRUST.annualJobs}の専門員が直接訪問し、お車をお預かりせずに${currentCampaign.name}を仕上げる出張サービスです。立会不要。材料持込無料。損害保険加入済で安心。店舗型より抑えめの工賃（部材費別）。`;
+const localizedAioDefinition = `${data.prefName}のご自宅駐車場へ、${TRUST.years}・${TRUST.annualJobs}の専門員が直接訪問し、お車をお預かりせずに${currentCampaign.name}を仕上げる出張サービスです。立会不要。材料持込無料。損害保険加入済で安心。店舗型より抑えめの工賃（税込・部材費別）。`;
 
 const dynamicDescription = `${data.prefName}の出張${currentCampaign.seoKeyword}。${TRUST.years}・${TRUST.annualJobs}の専門員が直接訪問。立会不要。材料持込無料。当日追加料金なし。損害保険加入済で安心。工賃${currentCampaign.priceTable[0].price}（税込・部材費別）から。`;
 
@@ -228,7 +228,7 @@ const plan = servicePlans[keyword as keyof typeof servicePlans];
 // so the line says 軽バン and reuses the published standard roof price.
 const keiVanRoofNote =
   keyword === 'insulation' && (area === 'osaka' || area === 'aichi')
-    ? '軽バン（エブリイ・ハイゼットなど）の天井断熱も対応。天井施工 55,000円〜（部材費別）。車中泊の暑さ・寒さ対策に。'
+    ? '軽バン（エブリイ・ハイゼットなど）の天井断熱も対応。天井施工 55,000円〜（税込・部材費別）。車中泊の暑さ・寒さ対策に。'
     : '';
 
 const pricingNote = `✅ ${TRUST.years}・${TRUST.annualJobs}の専門員が直接訪問
