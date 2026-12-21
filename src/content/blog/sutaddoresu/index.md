@@ -4,7 +4,7 @@ categories:
   - deadning
   - joho
 pubDate: 2026-12-10T00:00:00.000Z
-heroImage: "/images/blog-placeholder.jpg"
+heroImage: "/images/blog/sutaddoresu/cover.jpg"
 description: >-
   スタッドレスに履き替えると足元がざらつくのは、溝の音が主で、デッドニングではタイヤそのものは消えない。短くできるのは、タイヤハウスや床の鉄板が足している分まで。フロント左右は39,000円から（税込・部材費別）。
 ---

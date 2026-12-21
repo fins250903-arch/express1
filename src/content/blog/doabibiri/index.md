@@ -4,7 +4,7 @@ categories:
   - deadning
   - joho
 pubDate: 2026-11-05T00:00:00.000Z
-heroImage: "/images/blog-placeholder.jpg"
+heroImage: "/images/blog/doabibiri/cover.jpg"
 description: >-
   音楽や動画の低音に合わせてドアがビビる症状は、走行中のゴーというロードノイズとは原因が違うことが多い。鉄板の共振と、外して分かる当たりを切り分け、左右ドアの制振と吸音で期待してよい範囲を整理した。
 ---

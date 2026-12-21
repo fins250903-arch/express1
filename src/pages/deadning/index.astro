@@ -146,13 +146,13 @@ const jsonLd = {
     <section class="hub-section" id="pricing">
       <div class="container">
         <h2 class="section-title">主要メニューと料金目安</h2>
-        <p class="hub-sub">部材費別・出張費込みの目安です。タップでお悩み別の解説へ。</p>
+        <p class="hub-sub">税込・部材費別・出張費込みの目安です。タップでお悩み別の解説へ。</p>
         <div class="hub-menu-grid">
           {menus.map((m) => (
             <a class="hub-menu-card" href={m.href}>
               <p class="hub-menu-name">{m.name}</p>
               <p class="hub-menu-price">{m.price}</p>
-              <p class="hub-menu-note">{m.note}（部材費別）</p>
+              <p class="hub-menu-note">{m.note}（税込・部材費別）</p>
             </a>
           ))}
         </div>
