@@ -12,6 +12,7 @@ import MidCTA from '../../components/MidCTA.astro';
 import Pricing from '../../components/Pricing.astro';
 import Comparison from '../../components/Comparison.astro';
 import ServicePlan from '../../components/ServicePlan.astro';
+import PlanCTA from '../../components/PlanCTA.astro';
 import FAQ from '../../components/FAQ.astro';
 import Related from '../../components/Related.astro';
 import Area from '../../components/Area.astro';
@@ -19,7 +20,6 @@ import Closing from '../../components/Closing.astro';
 import InquiryForm from '../../components/InquiryForm.astro';
 import Footer from '../../components/Footer.astro';
 import JsonLd from '../../components/JsonLd.astro';
-import CTA from '../../components/CTA.astro';
 import UpdateDate from '../../components/UpdateDate.astro';
 import AnswerTarget from '../../components/AnswerTarget.astro';
 import { buildInsulationFaqs, buildTireHouseFaqs, buildHiaceFaqs } from '../../data/faqs';
@@ -312,19 +312,14 @@ const pricingNote = `✅ ${TRUST.years}・${TRUST.annualJobs}の専門員が直�
     <Comparison />
     
     <ServicePlan prefName={data.prefName} {...plan} />
+
+    <PlanCTA />
     
     <FAQ prefName={data.prefName} faqItems={faqItems} initiallyOpen={3} />
     
     <Related relatedRegions={data.relatedRegions} currentRegion={area} />
     
     <Area prefName={data.prefName} areaBlocks={data.areaBlocks} />
-    
-    <div class="max-w-[760px] mx-auto px-4 py-8">
-      <CTA 
-        title={`${data.prefName}で最高の愛車空間を手に入れませんか？`}
-        subtitle={`施工歴3年以上・年間300台以上の専門員がご自宅へ直行。立会不要。損害保険加入済で安心。LINE・フォーム・お電話で見積もりできます。`}
-      />
-    </div>
 
     <Closing
       prefName={data.prefName}

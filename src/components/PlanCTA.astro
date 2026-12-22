@@ -1,0 +1,55 @@
+---
+/**
+ * Compact estimate CTA placed directly under the popular-plan card.
+ * Tone matches MidCTA, with less padding so it does not feel repetitive.
+ */
+import { TRUST } from '../data/trustSignals';
+import Icon from './Icon.astro';
+---
+<section class="plan-cta-section" id="plan-cta">
+  <div class="container">
+    <h2 class="plan-cta-catch">このプランで進めるなら、<br>まずは無料見積もり</h2>
+    <p class="plan-cta-text">
+      車種と気になる箇所を送るだけ。金額の目安をお返しします。
+    </p>
+    <div class="plan-cta-buttons">
+      <a href={TRUST.lineUrl} target="_blank" rel="noopener noreferrer" class="btn-cta-primary pulse" id="plan-line-btn">
+        <Icon name="line" /> LINEで無料見積もり・相談
+      </a>
+      <a href="#contact-form" class="mid-form-btn" id="plan-form-btn">
+        <Icon name="envelope" /> フォームで問い合わせる
+      </a>
+      <a href={`tel:${TRUST.phone}`} class="btn-cta-secondary" id="plan-tel-btn">
+        <Icon name="phone-alt" /> {TRUST.phone}<br><small>お急ぎの方はお電話で</small>
+      </a>
+    </div>
+    <p class="cta-micro" style="color:rgba(255,255,255,0.6)">※ しつこい営業は一切しません。金額だけでもOKです。</p>
+  </div>
+</section>
+
+<style>
+  .plan-cta-section {
+    background: linear-gradient(135deg, var(--color-primary), #0f3460);
+    padding: 36px 0 32px;
+  }
+  .plan-cta-catch {
+    font-size: clamp(17px, 4.6vw, 22px);
+    font-weight: 900;
+    color: var(--color-white);
+    text-align: center;
+    margin-bottom: 10px;
+    line-height: 1.5;
+  }
+  .plan-cta-text {
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.8);
+    text-align: center;
+    margin-bottom: 18px;
+  }
+  .plan-cta-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    align-items: center;
+  }
+</style>

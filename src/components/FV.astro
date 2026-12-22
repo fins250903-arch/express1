@@ -20,6 +20,11 @@ interface Props {
   ctaNote?: string;
   /** Insurance badge. */
   insuranceLabel?: string;
+  /**
+   * Duplicate trust chips inside the definition box.
+   * Regional pages already show the same facts in the top badge row.
+   */
+  showQualityBadges?: boolean;
 }
 
 const { 
@@ -36,14 +41,15 @@ const {
   ],
   pointsList = [
     { bold: "走行中の騒音をおさえて、会話や音楽が聞きやすく", normal: "" },
-    { bold: "立会不要で、自宅の駐車場で完了", normal: "" },
-    { bold: "立会不要で、自分の時間を使えます", normal: "" }
+    { bold: "立会不要で、自宅の駐車場で完了", normal: "気になる方は作業を横で見ることもできます" },
+    { bold: "材料・機器の持ち込み無料", normal: "同時取付も相談可" }
   ],
   bgImage = '/images/fv-deadening-interior.png',
   priceSignal = '左右ドア工賃 <strong>28,000円〜</strong>（税込・部材費別）',
   showPriceSignal = true,
   topBand = '”出張“車内デッドニング業者',
   ctaNote = '※ お見積もりは必ずご連絡・ご提示します。しつこい営業はしません',
+  showQualityBadges = true,
 } = Astro.props;
 
 // Coverage limits (Okinawa: main island only) stay on the badges below.
@@ -72,28 +78,7 @@ const coverageBadgeText = areaLabel ? `${areaLabel}対応` : `${prefName}全域�
   {showPriceSignal && <p class="fv-price-signal" set:html={priceSignal} />}
   <h1 class="fv-catch" set:html={fvCatch} />
   <p class="fv-sub" set:html={fvSub} />
-  <div class="container">
-    <div class="aio-definition">
-      <p><strong>{prefName}の出張施工とは</strong>、{aioDefinition}</p>
-      <div class="quality-badges">
-        <span class="quality-badge gold">📍 {coverageBadgeText}</span>
-        <span class="quality-badge">👷 年300台超の専門員</span>
-        <span class="quality-badge">🛡 {insuranceLabel}</span>
-        <span class="quality-badge font-bold">💰 専門店の半額以下価格</span>
-      </div>
-    </div>
-    <ul class="fv-points">
-      {pointsList.map(point => (
-        <li>
-          <Icon name="check-circle" class="text-gold mt-1" /> 
-          <span>
-            {point.bold && <strong class="ib">{point.bold}</strong>}
-            {point.bold && point.normal ? <br class="mobile-only" /> : null}
-            {point.normal}
-          </span>
-        </li>
-      ))}
-    </ul>
+  <div class="container fv-hero-body">
     <div class="fv-cta mobile-only">
       <a href="https://lin.ee/g4NPYZ3" target="_blank" rel="noopener noreferrer" class="btn-cta-primary pulse" id="fv-line-btn">
         <Icon name="line" class="text-lg" /> 今すぐ無料で見積もりする
@@ -103,6 +88,29 @@ const coverageBadgeText = areaLabel ? `${areaLabel}対応` : `${prefName}全域�
       </a>
       <p class="cta-micro">{ctaNote}</p>
     </div>
+    <div class="aio-definition">
+      <p><strong>{prefName}の出張施工とは</strong>、{aioDefinition}</p>
+      {showQualityBadges && (
+        <div class="quality-badges">
+          <span class="quality-badge gold">📍 {coverageBadgeText}</span>
+          <span class="quality-badge">👷 年300台超の専門員</span>
+          <span class="quality-badge">🛡 {insuranceLabel}</span>
+          <span class="quality-badge font-bold">💰 専門店の半額以下価格</span>
+        </div>
+      )}
+    </div>
+    <ul class="fv-points">
+      {pointsList.map(point => (
+        <li>
+          <Icon name="check-circle" class="text-gold mt-1" /> 
+          <span>
+            {point.bold && <strong>{point.bold}</strong>}
+            {point.bold && point.normal ? <br class="mobile-only" /> : null}
+            {point.normal}
+          </span>
+        </li>
+      ))}
+    </ul>
   </div>
 
   <!-- PC Conversion Bar -->
@@ -133,6 +141,11 @@ const coverageBadgeText = areaLabel ? `${areaLabel}対応` : `${prefName}全域�
     font-size: 13px;
     letter-spacing: 0.02em;
     line-height: 1.55;
+  }
+  @media (max-width: 767px) {
+    .fv-top-notif {
+      margin-bottom: 8px;
+    }
   }
   .highlight-yellow {
     background: linear-gradient(transparent 60%, rgba(255, 255, 0, 0.4) 60%);
