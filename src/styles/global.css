@@ -175,6 +175,33 @@ a { text-decoration: none; color: inherit; }
     position: relative;
     overflow: hidden;
 }
+@media (max-width: 767px) {
+    .fv-section {
+        padding: 28px 16px 36px;
+    }
+    .fv-sound-wave {
+        margin-bottom: 8px;
+    }
+    .fv-top-notif {
+        margin-bottom: 8px;
+    }
+    .fv-badges {
+        margin-bottom: 10px;
+        gap: 6px;
+    }
+    .fv-catch {
+        margin-bottom: 10px;
+    }
+    .fv-sub {
+        margin-bottom: 12px;
+    }
+    .fv-hero-body .fv-cta {
+        margin-bottom: 14px;
+    }
+    .aio-definition {
+        margin: 0 0 12px;
+    }
+}
 .fv-section::before {
     content: '';
     position: absolute;
@@ -273,7 +300,7 @@ a { text-decoration: none; color: inherit; }
     display: flex;
     flex-direction: column;
     gap: 8px;
-    margin-bottom: 28px;
+    margin-bottom: 20px;
     background: rgba(255,255,255,0.04);
     border-radius: var(--radius-card);
     padding: 16px;
@@ -889,6 +916,13 @@ div.faq-item > .faq-a span {
     line-height: 1.9;
 }
 .closing-buttons { display: flex; flex-direction: column; gap: 12px; align-items: center; }
+.closing-speed {
+    margin-top: 16px;
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--color-gold);
+    letter-spacing: 0.04em;
+}
 .btn-cta-final {
     display: inline-flex;
     align-items: center;

@@ -5,14 +5,17 @@ import { RECEPTION } from '../data/trustSignals';
 interface Props {
   title?: string;
   subtitle?: string;
+  /** Blog pages have no in-page form, so they send visitors to the hub form. */
+  formHref?: string;
 }
 
 const { 
   title = "ご自宅の駐車場でプロの施工を体感しませんか？", 
-  subtitle = "レアルシルト等、ネット購入の制振材・吸音材の持ち込みも完全無料！当日追加料金は一切ありません。" 
+  subtitle = "レアルシルト等、ネット購入の制振材・吸音材の持ち込みも完全無料！当日追加料金は一切ありません。",
+  formHref = "/deadning/#contact-form",
 } = Astro.props;
 ---
-<section class="relative overflow-hidden py-16 px-4 bg-linear-to-br from-primary to-secondary text-white rounded-2xl my-8 border border-gold/30 shadow-2xl">
+<section class="blog-cta-box relative overflow-hidden bg-linear-to-br from-primary to-secondary text-white rounded-2xl my-8 border border-gold/30 shadow-2xl">
   <!-- Glowing subtle backdrop glow -->
   <div class="absolute -top-40 -right-40 w-96 h-96 bg-gold/10 rounded-full blur-3xl pointer-events-none"></div>
   <div class="absolute -bottom-40 -left-40 w-96 h-96 bg-accent/15 rounded-full blur-3xl pointer-events-none"></div>
@@ -31,15 +34,15 @@ const {
       <span class="inline-block w-1 bg-gold h-4 rounded-full"></span>
     </div>
 
-    <h2 class="text-xl md:text-2xl font-black text-white leading-snug mb-3">
+    <h2 class="text-xl md:text-2xl font-black text-white leading-snug mb-3 px-1">
       {title}
     </h2>
-    <p class="text-sm text-white/80 leading-relaxed mb-8">
+    <p class="text-sm text-white/80 leading-relaxed mb-8 px-1">
       {subtitle}
     </p>
 
     <!-- Call to Actions Grid -->
-    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+    <div class="flex flex-col sm:flex-row gap-3 justify-center flex-wrap px-1">
       <!-- LINE Button -->
       <a 
         href="https://lin.ee/g4NPYZ3" 
@@ -49,6 +52,16 @@ const {
       >
         <Icon name="line" class="text-2xl" />
         <span>LINEで無料見積もり</span>
+      </a>
+
+      <!-- Form Button -->
+      <a 
+        href={formHref}
+        class="flex items-center justify-center gap-2.5 border-2 border-gold text-gold hover:bg-gold hover:text-primary py-4 px-6 rounded-full font-black text-base transition-all active:scale-95 w-full sm:w-[260px]"
+        id="blog-form-btn"
+      >
+        <Icon name="envelope" class="text-xl" />
+        <span>フォームで相談する</span>
       </a>
 
       <!-- Call Button -->
@@ -89,3 +102,11 @@ const {
     </p>
   </div>
 </section>
+
+<style>
+  /* Unlayered reset sets padding:0 on every element, which cancels Tailwind px/py. */
+  .blog-cta-box {
+    padding: 48px 16px;
+  }
+</style>
+
