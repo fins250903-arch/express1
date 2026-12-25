@@ -10,15 +10,12 @@ interface Props {
 
 const { relatedRegions = [], currentArea = "", currentKeyword = "" } = Astro.props;
 
-// All 8 core service areas
+// Remaining mainland service areas with keyword LPs
 const areas = [
   { name: "大阪府", slug: "osaka" },
   { name: "兵庫県", slug: "hyogo" },
   { name: "京都府", slug: "kyoto" },
-  { name: "滋賀県", slug: "shiga" },
   { name: "奈良県", slug: "nara" },
-  { name: "和歌山県", slug: "wakayama" },
-  { name: "三重県", slug: "mie" },
   { name: "愛知県", slug: "aichi" }
 ];
 
@@ -35,7 +32,7 @@ const keywords = [
     <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
       <div>
         <p class="text-lg font-black text-white mb-3">車の出張パーツ取付 特急便</p>
-        <p class="text-xs text-white/60 mb-2">対応エリア：大阪府・兵庫県・京都府・滋賀県・奈良県・和歌山県・三重県・愛知県・沖縄本島（離島は対象外）（出張施工専門）</p>
+        <p class="text-xs text-white/60 mb-2">対応エリア：大阪府・兵庫県・京都府・奈良県・愛知県・沖縄本島（離島は対象外）（出張施工専門）</p>
         <p class="text-xs text-white/60">{RECEPTION.summaryWithNote}</p>
       </div>
       <div class="flex flex-col md:items-end">

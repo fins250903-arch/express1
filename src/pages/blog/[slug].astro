@@ -140,9 +140,8 @@ const jsonLd = {
       <div class="rounded-xl overflow-hidden shadow-md mb-8 max-h-[400px] bg-[#16213e]/10">
         <img 
           src={coverImage} 
-          alt={post.data.title}
+          alt={post.data.heroImageAlt || '施工写真'}
           class="w-full h-full object-cover"
-          onerror="this.src='/images/blog-placeholder.jpg';"
         />
       </div>
     )}

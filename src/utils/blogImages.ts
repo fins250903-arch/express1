@@ -17,9 +17,5 @@ export function resolveBlogHeroImage(post: BlogPostLike): string | undefined {
   if (!image) return undefined;
   if (typeof image !== 'string') return image.src;
   if (image.startsWith('/')) return image;
-  if (image.startsWith('./images/')) {
-    const slug = getCleanSlug(post.id);
-    return `/images/blog/${slug}/${image.replace('./images/', '')}`;
-  }
   return undefined;
 }

@@ -1,6 +1,6 @@
 # 車の出張パーツ取付 特急便
 
-> 出張デッドニング｜特急便。関西〜愛知の8府県と沖縄本島へ、専門員がご自宅の駐車場へ出張し、立会不要で静音・断熱施工する。左右ドア28,000円〜（税込・部材費別）。
+> 出張デッドニング｜特急便。大阪・兵庫・京都・奈良・愛知と沖縄本島へ、専門員がご自宅の駐車場へ出張し、立会不要で静音・断熱施工する。左右ドア28,000円〜（税込・部材費別）。
 
 施工歴3年以上・年間300台以上の専門員が直接訪問する。立会不要。気になる方は作業を横で見ることもできます。材料・機器の持込同時取付可。損害保険加入済。見積もり後の当日追加料金なし。電話 070-8428-0866。お電話の受付は9:00〜19:00（土日祝も対応、不定休）。LINE・フォームは24時間受付。
 
@@ -22,7 +22,7 @@
 
 ## 対応エリア
 
-大阪府・兵庫県・京都府・滋賀県・奈良県・和歌山県・三重県・愛知県、および沖縄本島。離島（宮古・石垣・久米島など）は対象外。
+大阪府・兵庫県・京都府・奈良県・愛知県、および沖縄本島。離島（宮古・石垣・久米島など）は対象外。
 
 ## ページ
 
@@ -30,15 +30,12 @@
 - [大阪府](https://abura.site/deadning/osaka/): エリアページ
 - [兵庫県](https://abura.site/deadning/hyogo/): エリアページ
 - [京都府](https://abura.site/deadning/kyoto/): エリアページ
-- [滋賀県](https://abura.site/deadning/shiga/): エリアページ
 - [奈良県](https://abura.site/deadning/nara/): エリアページ
-- [和歌山県](https://abura.site/deadning/wakayama/): エリアページ
-- [三重県](https://abura.site/deadning/mie/): エリアページ
 - [愛知県](https://abura.site/deadning/aichi/): エリアページ
 - [沖縄本島](https://abura.site/deadning/okinawa/): エリアページ（本島のみ）
-- [大阪のタイヤハウス](https://abura.site/osaka/tire-house/): ロードノイズメニュー（8府県に同構成）
-- [大阪の断熱防音](https://abura.site/osaka/insulation/): 天井・車中泊メニュー（8府県に同構成）
-- [大阪のハイエース](https://abura.site/osaka/hiace/): ハイエースメニュー（8府県に同構成）
+- [大阪のタイヤハウス](https://abura.site/osaka/tire-house/): ロードノイズメニュー（5府県に同構成）
+- [大阪の断熱防音](https://abura.site/osaka/insulation/): 天井・車中泊メニュー（5府県に同構成）
+- [大阪のハイエース](https://abura.site/osaka/hiace/): ハイエースメニュー（5府県に同構成）
 - [施工ブログ](https://abura.site/blog/): 記事一覧
 - [【検証】タイヤハウスデッドニングは本当にロードノイズに効果があるのか？](https://abura.site/blog/first-post/)
 - [高速道路でゴーと響く。ロードノイズの原因と、静音化で届く範囲](https://abura.site/blog/rodonoise/)

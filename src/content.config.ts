@@ -48,6 +48,7 @@ const blog = defineCollection({
     date: z.coerce.date().optional(), // For migrated posts
     heroImage: z.union([z.string(), image()]).optional(),
     coverImage: z.union([z.string(), image()]).optional(), // For migrated posts
+    heroImageAlt: z.string().optional(),
     categories: z.array(z.string()).optional(),
   }),
 });

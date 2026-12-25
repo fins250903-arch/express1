@@ -58,10 +58,9 @@ const formatDate = (dateObj: Date | undefined) => {
               {coverImage && (
                 <img 
                   src={coverImage} 
-                  alt={post.data.title}
+                  alt={post.data.heroImageAlt || '施工写真'}
                   loading="lazy"
                   class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                  onerror="this.src='/images/blog-placeholder.jpg';"
                 />
               )}
               <span class:list={["bg-[#1a1a2e]/90 text-gold text-[10px] px-2.5 py-0.5 rounded font-black tracking-wider uppercase border border-gold/20 shadow-md", coverImage ? "absolute top-3 left-3" : "inline-block m-4"]}>

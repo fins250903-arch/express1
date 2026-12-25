@@ -22,15 +22,12 @@ const { prefName, keywordName, description, canonical, faqItems, offers, priceRa
 // Re-compile strict breadcrumb items based on URL path.
 // `/` is a permanent redirect, so the visible home is the deadning hub.
 // Area x menu pages are /{area}/{keyword}/. There is no page at /{area}/ (404).
-// The eight prefecture hubs that these pages link up to are /deadning/{area}/.
+// The remaining prefecture hubs that these pages link up to are /deadning/{area}/.
 const AREA_HUB_SLUGS = new Set([
   "osaka",
   "hyogo",
-  "wakayama",
   "nara",
-  "mie",
   "kyoto",
-  "shiga",
   "aichi",
 ]);
 
