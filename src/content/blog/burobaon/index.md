@@ -4,7 +4,8 @@ categories:
   - deadning
   - joho
 pubDate: 2026-12-17T00:00:00.000Z
-heroImage: "/images/blog/burobaon/cover.jpg"
+heroImage: "/images/approved/door-trim-wide.webp"
+heroImageAlt: "ドア内張り裏面に制振材を施工した写真"
 description: >-
   冬に停車したまま暖房の風量を上げると、ブロワーのゴーが先に車内を占める。デッドニングで短くできるのは、鉄板が足す余韻まで。ファンそのものの音は残る。左右ドアは28,000円から（税込・部材費別）。
 ---

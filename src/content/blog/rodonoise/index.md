@@ -4,6 +4,8 @@ categories:
   - deadning
   - joho
 pubDate: 2026-11-12T00:00:00.000Z
+heroImage: "/images/approved/tirehouse-foam.webp"
+heroImageAlt: "タイヤハウスのインナーフェンダーに波型の吸音材を施工した写真"
 description: >-
   高速道路や荒れた路面のゴーというロードノイズは、タイヤと路面の振動がタイヤハウスや床の鉄板を鳴らす音だ。デッドニングでやわらげられるのは、その共振が車内で増える分まで。タイヤそのもの、風切り音、部品の不具合は残る。
 ---

@@ -14,7 +14,7 @@ function Get-JsonLd($pref, $prefName, $url, $city) {
           "@type": "LocalBusiness",
           "@id": "https://abura.site/deadning/$url/#business",
           "name": "車の出張パーツ取付 特急便",
-          "image": "https://abura.site/images/deadning%20image0.jpg",
+          "image": "https://abura.site/images/og-image.jpg",
           "url": "https://abura.site/deadning/$url/",
           "telephone": "070-8428-0866",
           "priceRange": "¥29,000〜",

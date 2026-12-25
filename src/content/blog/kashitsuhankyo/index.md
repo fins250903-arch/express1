@@ -4,7 +4,8 @@ categories:
   - deadning
   - joho
 pubDate: 2026-11-26T00:00:00.000Z
-heroImage: "/images/blog/kashitsuhankyo/cover.jpg"
+heroImage: "/images/approved/roof-insulation-wide.webp"
+heroImageAlt: "天井ルーフに制振材と遮熱断熱材を施工した写真"
 description: >-
   広い荷室で声が遅れて返るのは、薄い鉄板の箱が反響していることが多い。デッドニングで短くできるのは、その余韻まで。荷物の当たり、リアハッチのすきま、タイヤそのものの音は残る。ハイエースの荷室フロアは58,000円から。
 ---
