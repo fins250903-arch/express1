@@ -4,7 +4,7 @@ categories:
   - deadning
   - joho
 pubDate: 2026-09-14T00:00:00.000Z
-heroImage: "/images/blog/atraiosaka/cover.png"
+heroImage: "/images/approved/door-gold.jpg"
 description: >-
   大阪在住のスズキ・アトレーオーナーからよく聞く、渋滞の蒸し風呂と80キロ超の大声会話。デッドニングは全面施工ではなく天井と共鳴点の狙い撃ちが効く。左右ドア28,000円から、天井55,000円から、車中泊セット118,000円からの現実的な費用目安と、出張施工の現場感覚をまとめた。
 ---

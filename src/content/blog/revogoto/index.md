@@ -3,7 +3,7 @@ title: レヴォーグの不快なゴー音。タイヤハウスで静音を狙�
 categories:
   - deadning
 pubDate: 2026-04-16T00:00:00.000Z
-heroImage: "/images/blog/revogoto/cover.jpg"
+heroImage: "/images/approved/tirehouse-foam.webp"
 description: スバル・レヴォーグの高速走行で気になる足元のゴー音について、タイヤハウスの制振と吸音で抑えられる範囲をまとめた記事です。ご自宅への出張施工で、タイヤハウスは39,000円〜（税込・部材費別）です。
 ---
 

@@ -36,10 +36,6 @@ foreach ($region in $regions.GetEnumerator()) {
             <h2 class="section-title">出張デッドニング vs 専門店 vs DIY<br><span class="text-red">徹底比較</span></h2>
             <p style="text-align:center;font-size:13px;color:#555;margin-bottom:20px;">$($regionName)でデッドニングを検討中の方必見。3つの選択肢を公平に比較しました。</p>
             
-            <div style="text-align: center; margin-bottom: 30px;">
-                <img src="../../images/aio_summary.png" alt="出張デッドニング比較インフォグラフィック" style="max-width: 100%; height: auto; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);">
-            </div>
-
             <table class="comparison-table">
                 <thead>
                     <tr>

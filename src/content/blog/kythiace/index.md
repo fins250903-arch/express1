@@ -4,7 +4,6 @@ categories:
   - deadning
   - jirei
 pubDate: 2026-04-29T00:00:00.000Z
-heroImage: "/images/blog/kythiace/cover.jpg"
 description: 京都府京都市からご依頼のハイエースで、リアハッチ内側へ出張デッドニングを行った事例です。お客様が用意した資材を使い、後ろからの音と音楽の聞こえにくさに対応しました。料金は税込・部材費別です。
 ---
 
