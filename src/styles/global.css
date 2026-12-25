@@ -31,8 +31,29 @@
 }
 
 /* --- Reset & Base --- */
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+*, *::before, *::after { box-sizing: border-box; }
+/*
+  Keep the original unlayered spacing reset on LP pages.
+  :where() keeps specificity at 0 so .container padding still wins, matching current LP CSS.
+  Blog pages opt into body.blog-layout so Tailwind margin/padding utilities can apply.
+*/
+:where(body:not(.blog-layout) *),
+:where(body:not(.blog-layout) *::before),
+:where(body:not(.blog-layout) *::after) {
+    margin: 0;
+    padding: 0;
+}
+html, body { margin: 0; padding: 0; }
 html { scroll-behavior: smooth; }
+
+@layer base {
+    :where(body.blog-layout *),
+    :where(body.blog-layout *::before),
+    :where(body.blog-layout *::after) {
+        margin: 0;
+        padding: 0;
+    }
+}
 body {
     font-family: var(--font-main);
     font-size: 16px;
@@ -1026,12 +1047,24 @@ footer a { color: var(--color-gold); }
 }
 .comparison-table {
     width: 100%;
+    table-layout: fixed;
     border-collapse: collapse;
     font-size: 13px;
     box-shadow: var(--shadow-card);
     border-radius: var(--radius-card);
     overflow: hidden;
     margin-top: 20px;
+}
+.comparison-table th,
+.comparison-table td {
+    overflow-wrap: break-word;
+    word-break: normal;
+    line-height: 1.45;
+}
+.comparison-table .ib {
+    display: inline;
+    white-space: normal;
+    max-width: 100%;
 }
 .comparison-table thead tr {
     background: var(--color-primary);
@@ -1087,6 +1120,21 @@ footer a { color: var(--color-gold); }
 @media (min-width: 600px) {
     .comparison-table thead th, .comparison-table td { font-size: 14px; }
     .comparison-table td:first-child { font-size: 13px; }
+}
+@media (max-width: 767px) {
+    .comparison-table thead th,
+    .comparison-table td {
+        padding: 10px 6px;
+        font-size: 12px;
+    }
+    .comparison-table td:first-child,
+    .comparison-table thead th:first-child {
+        padding-left: 8px;
+        width: 24%;
+    }
+    .comparison-table .col-best {
+        font-size: 12px;
+    }
 }
 
 /* --- FAQ アコーディオン強化（button / div.faq-item レガシーのみ） --- */
