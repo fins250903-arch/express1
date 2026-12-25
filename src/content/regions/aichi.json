@@ -73,12 +73,20 @@
       "active": true
     },
     {
-      "name": "三重県",
-      "slug": "mie"
+      "name": "大阪府",
+      "slug": "osaka"
     },
     {
-      "name": "静岡県",
-      "slug": "shizuoka"
+      "name": "兵庫県",
+      "slug": "hyogo"
+    },
+    {
+      "name": "京都府",
+      "slug": "kyoto"
+    },
+    {
+      "name": "奈良県",
+      "slug": "nara"
     }
   ]
 }

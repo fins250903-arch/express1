@@ -28,7 +28,7 @@ import { TRUST } from '../../data/trustSignals';
 
 export async function getStaticPaths() {
   const regions = await getCollection('regions');
-  const targetAreaSlugs = ['osaka', 'hyogo', 'wakayama', 'nara', 'mie', 'kyoto', 'shiga', 'aichi'];
+  const targetAreaSlugs = ['osaka', 'hyogo', 'nara', 'kyoto', 'aichi'];
   
   // Filter only targeted areas
   const filteredRegions = regions.filter(r => targetAreaSlugs.includes(r.id));
@@ -156,7 +156,7 @@ const campaignData = {
 
 const currentCampaign = campaignData[keyword as keyof typeof campaignData];
 
-// Format canonical URL for the 24 LPs (Self-referential Canonical URL)
+// Format canonical URL for the remaining keyword LPs (Self-referential Canonical URL)
 const resolvedCanonical = `https://abura.site/${area}/${keyword}/`;
 
 const faqBuilders = {

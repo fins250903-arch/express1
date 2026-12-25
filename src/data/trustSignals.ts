@@ -27,7 +27,7 @@ export const TRUST = {
   phone: '070-8428-0866',
   lineUrl: 'https://lin.ee/g4NPYZ3',
   areas:
-    '大阪府・兵庫県・京都府・滋賀県・奈良県・和歌山県・三重県・愛知県',
+    '大阪府・兵庫県・京都府・奈良県・愛知県',
   hours: RECEPTION.summaryWithNote,
 } as const;
 

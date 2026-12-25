@@ -2,9 +2,7 @@ $regions = @{
     "osaka"    = "大阪府"
     "hyogo"    = "兵庫県"
     "kyoto"    = "京都府"
-    "shiga"    = "滋賀県"
     "nara"     = "奈良県"
-    "wakayama" = "和歌山県"
     "aichi"    = "愛知県"
 }
 

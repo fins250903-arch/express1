@@ -75,14 +75,6 @@
       "name": "奈良県",
       "slug": "nara",
       "active": true
-    },
-    {
-      "name": "三重県",
-      "slug": "mie"
-    },
-    {
-      "name": "和歌山県",
-      "slug": "wakayama"
     }
   ]
 }
