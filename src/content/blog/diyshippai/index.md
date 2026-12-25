@@ -4,7 +4,8 @@ categories:
   - deadning
   - joho
 pubDate: 2026-11-19T00:00:00.000Z
-heroImage: "/images/approved/door-red.jpg"
+heroImage: "/images/approved/door-trim-wide.webp"
+heroImageAlt: "ドア内張り裏面に制振材を施工した写真"
 description: >-
   デッドニングを自分で貼りすぎると、静けさより先にドアが重くなる。サービスホール、防水シート、内張りクリップ、脱脂不足で剥がれる失敗と、DIYで足りるとき、任せた方がよいときを現場から書いた。
 ---

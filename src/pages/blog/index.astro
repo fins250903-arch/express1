@@ -58,7 +58,7 @@ const formatDate = (dateObj: Date | undefined) => {
               {coverImage && (
                 <img 
                   src={coverImage} 
-                  alt={post.data.title}
+                  alt={post.data.heroImageAlt || '施工写真'}
                   loading="lazy"
                   class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                 />

@@ -4,7 +4,8 @@ categories:
   - deadning
   - jirei
 pubDate: 2026-04-14T00:00:00.000Z
-heroImage: "/images/approved/door-red.jpg"
+heroImage: "/images/approved/door-gold.webp"
+heroImageAlt: "ドア内部アウターパネルに金色の制振材を施工した写真"
 description: >-
   日産オーラ（FE13型）のドアを開け、その内側に手を伸ばすとき、私はいつも一種の緊張感を覚える。それは、この車が持つ「プレミアム」という看板の裏側に、メーカーが苦心して作り上げた静寂と、コストの狭間で揺れる物理的な薄氷が共存しているのを知っているからだ。
 ---

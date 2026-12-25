@@ -5,6 +5,7 @@ categories:
   - joho
 pubDate: 2026-12-10T00:00:00.000Z
 heroImage: "/images/approved/tirehouse-foam.webp"
+heroImageAlt: "タイヤハウスのインナーフェンダーに波型の吸音材を施工した写真"
 description: >-
   スタッドレスに履き替えると足元がざらつくのは、溝の音が主で、デッドニングではタイヤそのものは消えない。短くできるのは、タイヤハウスや床の鉄板が足している分まで。フロント左右は39,000円から（税込・部材費別）。
 ---

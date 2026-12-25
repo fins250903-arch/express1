@@ -5,6 +5,7 @@ categories:
   - joho
 pubDate: 2026-12-03T00:00:00.000Z
 heroImage: "/images/approved/tirehouse-foam.webp"
+heroImageAlt: "タイヤハウスのインナーフェンダーに波型の吸音材を施工した写真"
 description: >-
   雨の日だけ足元で水や小石が弾けるのは、タイヤハウスのライナーと鉄板が叩かれていることが多い。デッドニングで短くできるのは、その余韻まで。タイヤそのものや屋根の雨音は残る。フロント左右の工賃は39,000円から（税込・部材費別）。
 ---

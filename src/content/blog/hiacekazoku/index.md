@@ -4,6 +4,8 @@ categories:
   - deadning
   - joho
 pubDate: 2026-08-08T00:00:00.000Z
+heroImage: "/images/approved/roof-insulation-wide.webp"
+heroImageAlt: "天井ルーフに制振材と遮熱断熱材を施工した写真"
 description: >-
   大阪在住のハイエースファミリーからよく聞く、渋滞の蒸し風呂と後部席との会話のつらさ。デッドニングは全面施工ではなく狙い撃ちが効く。天井は55,000円〜、天井・床・エンジン下のセットは148,000円〜の現実的な費用目安と、出張施工の現場感覚をまとめた。
 ---
